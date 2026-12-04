@@ -1,12 +1,14 @@
+import { lazy } from "react";
 import { createBrowserRouter } from "react-router";
 import { Home } from "./pages/Home";
-import { Services } from "./pages/Services";
-import { Team } from "./pages/Team";
-import { Formations } from "./pages/Formations";
-import { Contact } from "./pages/Contact";
-import { Reserve } from "./pages/Reserve";
-import { NotFound } from "./pages/NotFound";
 import { Layout } from "./components/Layout";
+
+const Services = lazy(() => import("./pages/Services").then((m) => ({ default: m.Services })));
+const Team = lazy(() => import("./pages/Team").then((m) => ({ default: m.Team })));
+const Formations = lazy(() => import("./pages/Formations").then((m) => ({ default: m.Formations })));
+const Contact = lazy(() => import("./pages/Contact").then((m) => ({ default: m.Contact })));
+const Reserve = lazy(() => import("./pages/Reserve").then((m) => ({ default: m.Reserve })));
+const NotFound = lazy(() => import("./pages/NotFound").then((m) => ({ default: m.NotFound })));
 
 export const router = createBrowserRouter([
   {

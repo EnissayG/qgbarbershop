@@ -8,6 +8,7 @@ import {
   shopPhoneDisplay,
   shopPhoneTel,
 } from "../config/shopInfo";
+import { MAIN_NAV_ITEMS } from "../config/navigation";
 import { shopInstagramUrl, shopPhotos } from "../config/shopPhotos";
 
 export function Footer() {
@@ -20,6 +21,10 @@ export function Footer() {
             <img
               src={shopPhotos.logo}
               alt="Logo du QG"
+              width={384}
+              height={384}
+              loading="lazy"
+              decoding="async"
               className="mb-2 h-[3.25rem] w-auto sm:mb-3 sm:h-16 lg:mb-4 lg:h-[4.75rem]"
             />
             <p className="text-xs leading-snug text-white/60 sm:text-sm lg:leading-normal">
@@ -36,46 +41,16 @@ export function Footer() {
               Navigation
             </h3>
             <ul className="space-y-1 sm:space-y-2">
-              <li>
-                <Link
-                  to="/"
-                  className="text-xs text-white/60 transition-colors hover:text-white sm:text-sm"
-                >
-                  Accueil
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/services"
-                  className="text-xs text-white/60 transition-colors hover:text-white sm:text-sm"
-                >
-                  Services
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/#reserver"
-                  className="text-xs text-white/60 transition-colors hover:text-white sm:text-sm"
-                >
-                  Réservation
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/equipe"
-                  className="text-xs text-white/60 transition-colors hover:text-white sm:text-sm"
-                >
-                  Équipe
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/formations"
-                  className="text-xs text-white/60 transition-colors hover:text-white sm:text-sm"
-                >
-                  Formations
-                </Link>
-              </li>
+              {MAIN_NAV_ITEMS.map((item) => (
+                <li key={item.path}>
+                  <Link
+                    to={item.path}
+                    className="text-xs text-white/60 transition-colors hover:text-white sm:text-sm"
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 

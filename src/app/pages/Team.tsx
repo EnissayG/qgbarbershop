@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "../lib/motionLite";
+import { usePageSeo } from "../hooks/usePageSeo";
 import { Instagram, Award, Scissors, Star, ChevronLeft, ChevronRight } from "lucide-react";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { SectionTopDiagonal } from "../components/SectionTopDiagonal";
@@ -31,15 +32,10 @@ function SquadCard({ member, airy }: { member: SquadMember; airy?: boolean }) {
             className="h-full w-full object-cover object-top"
           />
 
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 [@media(hover:none)]:opacity-100" />
 
           {!airy && (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="absolute bottom-0 left-0 right-0 translate-y-full p-5 transition-transform duration-300 group-hover:translate-y-0"
-            >
+            <div className="absolute bottom-0 left-0 right-0 translate-y-full p-5 transition-transform duration-300 group-hover:translate-y-0 [@media(hover:none)]:translate-y-0">
               <a
                 href={member.instagramHref}
                 target="_blank"
@@ -49,7 +45,7 @@ function SquadCard({ member, airy }: { member: SquadMember; airy?: boolean }) {
                 <Instagram size={16} />
                 <span className="truncate">{member.instagramLabel}</span>
               </a>
-            </motion.div>
+            </div>
           )}
 
           <div className={`absolute ${airy ? "left-6 top-6" : "left-5 top-5"}`}>
@@ -222,6 +218,12 @@ export function Team() {
     },
   ];
 
+  usePageSeo({
+    title: "Équipe | Quartier Général Barbershop Montréal",
+    description:
+      "Les barbiers du Quartier Général à Montréal Est : coupes, tresses, locs et réservation par barbier.",
+  });
+
   const n = team.length;
   const goPrev = useCallback(() => {
     setActiveIdx((i) => (i - 1 + n) % n);
@@ -244,15 +246,13 @@ export function Team() {
             transition={{ duration: 0.8 }}
             className="max-w-3xl"
           >
-            <span className="text-sm uppercase tracking-widest text-white/60 mb-6 block font-bold">
-              Notre équipe
-            </span>
-            <h1 className="text-7xl lg:text-9xl font-black tracking-tighter leading-none mb-8 text-white uppercase">
+            <span className="eyebrow">Notre équipe</span>
+            <h1 className="hero-title">
               Notre
               <br />
-              <span className="text-white/30">alignement</span>
+              <span className="title-dim">alignement</span>
             </h1>
-            <p className="text-xl text-white/80 leading-relaxed max-w-2xl">
+            <p className="hero-lead">
               Notre équipe est composée de barbiers aux styles et spécialités variés. Chaque membre
               apporte sa touche, pour que tu trouves la personne qui te correspond le mieux.
             </p>
@@ -274,7 +274,7 @@ export function Team() {
         <SectionTopDiagonal tone="light" variant="slash" />
         <div className="layout-gutter">
           <nav
-            className="team-carousel-track sticky z-20 mb-8 flex gap-2.5 overflow-x-auto border-b border-black/10 bg-white/95 py-4 backdrop-blur-sm lg:hidden"
+            className="team-carousel-track sticky z-20 mb-8 flex gap-2.5 overflow-x-auto border-b border-black/10 bg-white py-4 lg:hidden"
             style={{
               top: "max(5rem, calc(env(safe-area-inset-top, 0px) + 3.25rem))",
             }}
@@ -285,7 +285,7 @@ export function Team() {
                 key={m.name}
                 type="button"
                 onClick={() => setActiveIdx(i)}
-                className={`flex shrink-0 flex-col items-center gap-2 rounded-xl border-2 px-2.5 py-2.5 transition-colors ${
+                className={`flex shrink-0 flex-col items-center gap-2 border-2 px-2.5 py-2.5 transition-colors ${
                   activeIdx === i
                     ? "border-black bg-black text-white ring-2 ring-black/20 ring-offset-2"
                     : "border-black/15 bg-white text-black hover:border-black/35"
@@ -295,7 +295,7 @@ export function Team() {
                   key={m.instagramHref}
                   src={m.image}
                   alt=""
-                  className="pointer-events-none h-12 w-12 rounded-full object-cover object-top ring-2 ring-black/10"
+                  className="pointer-events-none h-12 w-12 object-cover object-top"
                 />
                 <span className="max-w-[4.5rem] truncate text-center text-[10px] font-black uppercase leading-tight tracking-wide">
                   {m.nickname}
@@ -305,55 +305,46 @@ export function Team() {
           </nav>
 
           <div
-            className="relative pb-10 lg:hidden"
+            className="pb-10 lg:hidden"
             aria-live="polite"
             aria-atomic="true"
             aria-label={`Profil : ${team[activeIdx]?.name ?? ""}`}
           >
-            <button
-              type="button"
-              onClick={goPrev}
-              aria-label="Membre précédent"
-              className="absolute left-0 top-[min(26%,11rem)] z-10 flex h-12 w-12 -translate-x-0.5 items-center justify-center rounded-full border-2 border-black bg-white shadow-md transition-transform active:scale-95 sm:left-1 sm:h-14 sm:w-14"
-            >
-              <ChevronLeft className="h-7 w-7 sm:h-8 sm:w-8" strokeWidth={2.25} aria-hidden />
-            </button>
-            <button
-              type="button"
-              onClick={goNext}
-              aria-label="Membre suivant"
-              className="absolute right-0 top-[min(26%,11rem)] z-10 flex h-12 w-12 translate-x-0.5 items-center justify-center rounded-full border-2 border-black bg-white shadow-md transition-transform active:scale-95 sm:right-1 sm:h-14 sm:w-14"
-            >
-              <ChevronRight className="h-7 w-7 sm:h-8 sm:w-8" strokeWidth={2.25} aria-hidden />
-            </button>
-
-            <div className="mx-auto max-w-md overflow-hidden px-11 sm:px-14">
-              <AnimatePresence initial={false} mode="wait">
-                <motion.div
-                  key={`${team[activeIdx].name}-${team[activeIdx].instagramHref}`}
-                  initial={{ opacity: 0, x: 28 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -28 }}
-                  transition={{ duration: 0.22, ease: "easeOut" }}
-                >
-                  <SquadCard member={team[activeIdx]} airy />
-                </motion.div>
-              </AnimatePresence>
+            <div className="mx-auto max-w-md">
+              <SquadCard key={team[activeIdx].instagramHref} member={team[activeIdx]} airy />
             </div>
 
-            <div className="mt-6 flex justify-center gap-2">
-              {team.map((m, i) => (
-                <button
-                  key={m.name}
-                  type="button"
-                  onClick={() => setActiveIdx(i)}
-                  aria-label={`Afficher ${m.name}`}
-                  aria-current={activeIdx === i ? "true" : undefined}
-                  className={`h-2 rounded-full transition-all ${
-                    activeIdx === i ? "w-8 bg-black" : "w-2 bg-black/25 hover:bg-black/40"
-                  }`}
-                />
-              ))}
+            <div className="mt-6 flex items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={goPrev}
+                aria-label="Membre précédent"
+                className="flex h-11 w-11 items-center justify-center border-2 border-black bg-white"
+              >
+                <ChevronLeft className="h-6 w-6" strokeWidth={2.25} aria-hidden />
+              </button>
+              <div className="flex items-center gap-2">
+                {team.map((m, i) => (
+                  <button
+                    key={m.name}
+                    type="button"
+                    onClick={() => setActiveIdx(i)}
+                    aria-label={`Afficher ${m.name}`}
+                    aria-current={activeIdx === i ? "true" : undefined}
+                    className={`h-2 transition-all ${
+                      activeIdx === i ? "w-8 bg-black" : "w-2 bg-black/25"
+                    }`}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={goNext}
+                aria-label="Membre suivant"
+                className="flex h-11 w-11 items-center justify-center border-2 border-black bg-white"
+              >
+                <ChevronRight className="h-6 w-6" strokeWidth={2.25} aria-hidden />
+              </button>
             </div>
           </div>
 
@@ -384,7 +375,7 @@ export function Team() {
             transition={{ duration: 0.6 }}
             className="text-center mb-20"
           >
-            <h2 className="text-6xl lg:text-7xl font-black tracking-tighter uppercase text-white mb-6">
+            <h2 className="section-title mb-6">
               Notre identité
             </h2>
             <p className="text-xl text-white/60">Ce qui nous définit au QG</p>
@@ -460,7 +451,7 @@ export function Team() {
               <span className="inline-block px-6 py-2 bg-black text-white uppercase tracking-wider font-bold text-sm">
                 Recrutement
               </span>
-              <h2 className="text-6xl font-black tracking-tighter uppercase">
+              <h2 className="section-title">
                 Rejoins
                 <br />
                 notre équipe
@@ -476,7 +467,7 @@ export function Team() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-8">
               <a
                 href={`mailto:${shopEmail}`}
-                className="px-12 py-6 bg-black text-white hover:bg-black/90 transition-all font-black uppercase tracking-wider"
+                className="btn btn-solid"
               >
                 Envoyer un message
               </a>
@@ -484,7 +475,7 @@ export function Team() {
                 href={shopInstagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-12 py-6 border-4 border-black text-black hover:bg-black hover:text-white transition-all font-black uppercase tracking-wider inline-flex items-center justify-center gap-2"
+                className="btn btn-line"
               >
                 <Instagram size={20} />
                 <span>Instagram @quartiergeneralbarbershop</span>

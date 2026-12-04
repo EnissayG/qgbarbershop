@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion } from "../lib/motionLite";
 import { SectionTopDiagonal } from "../components/SectionTopDiagonal";
 import { SquireBookingEmbed } from "../components/SquireBookingEmbed";
 import { usePageSeo } from "../hooks/usePageSeo";
@@ -24,15 +24,13 @@ export function Reserve() {
             transition={{ duration: 0.8 }}
             className="max-w-3xl"
           >
-            <span className="mb-6 block text-sm font-bold uppercase tracking-widest text-white/60">
-              Réservation · Squire
-            </span>
-            <h1 className="mb-6 text-6xl font-black uppercase leading-none tracking-tighter text-white lg:text-8xl">
+            <span className="eyebrow">Réservation</span>
+            <h1 className="hero-title">
               Réserver
               <br />
-              <span className="text-white/35">au QG</span>
+              <span className="title-dim">au QG</span>
             </h1>
-            <p className="max-w-xl text-xl leading-relaxed text-white/80">
+            <p className="hero-lead">
               La réservation officielle s&apos;affiche dans le cadre ci-dessous.
             </p>
           </motion.div>
@@ -43,10 +41,8 @@ export function Reserve() {
         <SectionTopDiagonal tone="light" variant="slash" />
         <div className="layout-gutter min-w-0">
           <div className="mx-auto max-w-5xl">
-            <p className="mb-4 text-xs font-black uppercase tracking-[0.2em] text-black/45">
-              Réservation en ligne, Quartier Général
-            </p>
-            <div className="overflow-hidden border-4 border-black shadow-[10px_10px_0_0_rgba(0,0,0,1)]">
+            <p className="eyebrow eyebrow-dark">Réservation en ligne</p>
+            <div className="poster-frame overflow-hidden">
               <SquireBookingEmbed variant="page" />
             </div>
           </div>

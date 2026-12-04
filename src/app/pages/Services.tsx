@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { usePageSeo } from "../hooks/usePageSeo";
-import { motion } from "motion/react";
+import { motion } from "../lib/motionLite";
 import { Scissors, Sparkles, Clock, ChevronDown } from "lucide-react";
 import { SectionTopDiagonal } from "../components/SectionTopDiagonal";
 import { shopPhoneDisplay, shopPhoneTel } from "../config/shopInfo";
@@ -96,15 +96,13 @@ export function Services() {
             transition={{ duration: 0.8 }}
             className="max-w-3xl"
           >
-            <span className="mb-6 block text-sm font-bold uppercase tracking-widest text-white/60">
-              Les tarifs
-            </span>
-            <h1 className="mb-8 text-6xl font-black uppercase leading-none tracking-tighter text-white lg:text-9xl">
+            <span className="eyebrow">Les tarifs</span>
+            <h1 className="hero-title">
               Nos
               <br />
-              <span className="text-white/30">prix</span>
+              <span className="title-dim">prix</span>
             </h1>
-            <p className="max-w-xl text-xl leading-relaxed text-white/80 lg:text-2xl">
+            <p className="hero-lead">
               Pas de surprises, que de la qualité. Consulte nos services et réserve ta place.
             </p>
           </motion.div>
@@ -122,9 +120,7 @@ export function Services() {
             transition={{ duration: 0.6 }}
             className="mb-12"
           >
-            <h2 className="text-4xl lg:text-6xl font-black tracking-tighter uppercase mb-4">
-              Nos services
-            </h2>
+            <h2 className="section-title mb-4">Nos services</h2>
             <p className="text-xl text-black/60">
               Des coupes de qualité, des prix honnêtes
             </p>
@@ -210,7 +206,7 @@ export function Services() {
                   transition={{ duration: 0.6, delay: index * 0.05 }}
                   className="group relative"
                 >
-                  <div className="relative flex h-full flex-col overflow-hidden bg-black p-8 text-white transition-all duration-300 hover:scale-105 lg:p-10">
+                  <div className="relative flex h-full flex-col overflow-hidden bg-black p-8 text-white lg:p-10">
                     <div className="absolute right-0 top-0 h-20 w-20 translate-x-10 -translate-y-10 rotate-45 bg-white/5" />
 
                     <div className="relative z-10 flex flex-1 flex-col">
@@ -279,7 +275,7 @@ export function Services() {
               transition={{ duration: 0.8 }}
               className="min-w-0"
             >
-              <h2 className="text-5xl lg:text-6xl font-black tracking-tighter mb-12 text-white uppercase">
+              <h2 className="section-title mb-12">
                 Quand on
                 <br />
                 <span className="text-white/30">est là</span>
@@ -352,13 +348,13 @@ export function Services() {
                       href={shopInstagramUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block w-full py-5 border-4 border-black text-black hover:bg-black hover:text-white transition-all text-center font-black uppercase tracking-wider"
+                      className="btn btn-line w-full"
                     >
                       Écrire sur Instagram (barbier au choix)
                     </a>
                     <a
                       href={`tel:${shopPhoneTel}`}
-                      className="block w-full py-5 border-4 border-black text-black hover:bg-black hover:text-white transition-all text-center font-black uppercase tracking-wider"
+                      className="btn btn-line w-full"
                     >
                       Appeler : {shopPhoneDisplay}
                     </a>
@@ -463,7 +459,7 @@ export function Services() {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="text-5xl lg:text-7xl font-black tracking-tighter text-white mb-8 italic">
+            <h2 className="section-title mb-8">
               &quot;Viens juste faire ta tiass&quot;
             </h2>
             <p className="text-xl text-white/60 mb-8">

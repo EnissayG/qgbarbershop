@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useLocation } from "react-router";
 import { ArrowRight } from "lucide-react";
 import { shopBookingUrl, shopSquireEmbedUrl } from "../config/shopInfo";
@@ -11,26 +11,42 @@ type SquireBookingEmbedProps = {
 };
 
 /**
- * Iframe directe Squire — nouvelle instance à chaque montage (navigation SPA fiable).
+ * Iframe Squire. Sur l'accueil elle démarre après le chargement de la page,
+ * pour laisser la photo et le texte passer en premier.
  */
 export function SquireBookingEmbed({ variant = "page", className }: SquireBookingEmbedProps) {
   const location = useLocation();
   const reactId = useId();
-  const [embedToken, setEmbedToken] = useState(() => Date.now());
+  const hostRef = useRef<HTMLDivElement>(null);
+  const [enabled, setEnabled] = useState(
+    () => variant === "page" || (typeof window !== "undefined" && window.location.hash === "#reserver"),
+  );
+  const [embedToken] = useState(() => Date.now());
   const [showContent, setShowContent] = useState(false);
 
-  const visitKey = `${location.pathname}|${location.key}|${location.hash}`;
-
   useEffect(() => {
-    setEmbedToken(Date.now());
-    setShowContent(false);
-  }, [visitKey]);
-
-  useEffect(() => {
-    return () => {
-      setShowContent(false);
+    if (variant === "page" || location.hash === "#reserver") {
+      setEnabled(true);
+      return;
+    }
+    let idleId = 0;
+    let timer = 0;
+    const enable = () => setEnabled(true);
+    const arm = () => {
+      if ("requestIdleCallback" in window) {
+        idleId = window.requestIdleCallback(enable, { timeout: 1600 });
+      } else {
+        timer = window.setTimeout(enable, 900);
+      }
     };
-  }, []);
+    if (document.readyState === "complete") arm();
+    else window.addEventListener("load", arm, { once: true });
+    return () => {
+      window.removeEventListener("load", arm);
+      if (idleId) window.cancelIdleCallback(idleId);
+      window.clearTimeout(timer);
+    };
+  }, [variant, location.hash]);
 
   const embedSrc = `${shopSquireEmbedUrl}&_qg=${embedToken}`;
 
@@ -39,14 +55,15 @@ export function SquireBookingEmbed({ variant = "page", className }: SquireBookin
       ? `reserve-squire-host home-squire-embed-host ${className ?? ""}`.trim()
       : `reserve-squire-host ${className ?? ""}`.trim();
 
-  const handleIframeLoad = () => {
-    window.setTimeout(() => setShowContent(true), 1200);
-  };
-
   return (
     <div className="flex w-full flex-col">
-      <div className={`relative ${hostClass}`} aria-label="Réservation en ligne">
-        {!showContent && (
+      <div ref={hostRef} className={`relative ${hostClass}`} aria-label="Réservation en ligne">
+        {!enabled && (
+          <div className="absolute inset-0 z-10 flex items-center justify-center bg-neutral-100 text-xs font-bold uppercase tracking-[0.2em] text-black/40">
+            Réservation en ligne
+          </div>
+        )}
+        {enabled && !showContent && (
           <div
             className="absolute inset-0 z-10 flex items-center justify-center bg-neutral-100 text-xs font-bold uppercase tracking-[0.2em] text-black/40"
             aria-live="polite"
@@ -54,14 +71,16 @@ export function SquireBookingEmbed({ variant = "page", className }: SquireBookin
             Chargement de la réservation…
           </div>
         )}
-        <iframe
-          key={`${reactId}-${embedToken}`}
-          src={embedSrc}
-          title="Réservation Quartier Général"
-          className="squire-booking-iframe"
-          allow="geolocation; payment"
-          onLoad={handleIframeLoad}
-        />
+        {enabled && (
+          <iframe
+            key={`${reactId}-${embedToken}`}
+            src={embedSrc}
+            title="Réservation Quartier Général"
+            className="squire-booking-iframe"
+            allow="geolocation; payment"
+            onLoad={() => setShowContent(true)}
+          />
+        )}
       </div>
       <div className="border-t-2 border-black bg-neutral-50 px-4 py-3 sm:px-5 sm:py-4">
         <a

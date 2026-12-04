@@ -1,4 +1,5 @@
-import { motion } from "motion/react";
+import { motion } from "../lib/motionLite";
+import { usePageSeo } from "../hooks/usePageSeo";
 import { GraduationCap, Users, CheckCircle2, Calendar, MapPin, Scissors } from "lucide-react";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { SectionTopDiagonal } from "../components/SectionTopDiagonal";
@@ -6,6 +7,12 @@ import { shopEmail } from "../config/shopInfo";
 import { shopInstagramUrl, shopPhotos } from "../config/shopPhotos";
 
 export function Formations() {
+  usePageSeo({
+    title: "Formations barbier | Quartier Général Barbershop",
+    description:
+      "Formation barbier au Quartier Général à Montréal : techniques de coupe, image de marque et ateliers.",
+  });
+
   return (
     <div className="overflow-x-hidden">
       <section className="page-hero-section relative">
@@ -21,17 +28,17 @@ export function Formations() {
             transition={{ duration: 0.8 }}
             className="max-w-3xl"
           >
-            <div className="inline-flex items-center gap-3 px-6 py-3 bg-white/10 text-white mb-8">
-              <GraduationCap size={20} />
-              <span className="uppercase tracking-widest font-bold text-sm">QG Formations</span>
+            <div className="chip">
+              <GraduationCap size={16} aria-hidden />
+              QG Formations
             </div>
 
-            <h1 className="text-6xl lg:text-9xl font-black tracking-tighter leading-none mb-8 text-white uppercase">
+            <h1 className="hero-title">
               Apprends
               <br />
-              <span className="text-white/30">Le métier</span>
+              <span className="title-dim">le métier</span>
             </h1>
-            <p className="text-xl lg:text-2xl text-white/80 leading-relaxed max-w-2xl">
+            <p className="hero-lead">
               On forme la prochaine génération de barbiers d'élite. 
               Si t'as la passion, on t'apprend le reste
             </p>
@@ -53,7 +60,7 @@ export function Formations() {
             <div className="inline-block px-6 py-2 bg-black text-white mb-6">
               <span className="uppercase tracking-wider font-bold text-sm">Programme QG Formations</span>
             </div>
-            <h2 className="text-5xl lg:text-7xl font-black tracking-tighter uppercase mb-4">
+            <h2 className="section-title mb-4">
               Formation
               <br />
               <span className="text-black/30">Barbier</span>
@@ -158,13 +165,13 @@ export function Formations() {
                     href={shopInstagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 py-5 bg-black text-white hover:bg-black/90 transition-all text-center font-black uppercase tracking-wider"
+                    className="btn btn-solid flex-1"
                   >
                     Écrire sur Instagram pour les infos
                   </a>
                   <a
                     href={`mailto:${shopEmail}`}
-                    className="flex-1 py-5 border-4 border-black text-black hover:bg-black hover:text-white transition-all text-center font-black uppercase tracking-wider"
+                    className="btn btn-line flex-1"
                   >
                     Nous écrire par courriel
                   </a>
@@ -186,7 +193,7 @@ export function Formations() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <h2 className="text-5xl lg:text-7xl font-black tracking-tighter uppercase text-white mb-6">
+            <h2 className="section-title mb-6">
               Autres
               <br />
               <span className="text-white/30">Formations</span>
@@ -240,7 +247,7 @@ export function Formations() {
                   href={shopInstagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block w-full py-4 border-4 border-black text-black hover:bg-black hover:text-white transition-all text-center font-black uppercase tracking-wider"
+                  className="btn btn-line w-full"
                 >
                   @quartiergeneralbarbershop
                 </a>
@@ -290,7 +297,7 @@ export function Formations() {
                   href={shopInstagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block w-full py-4 border-4 border-black text-black hover:bg-black hover:text-white transition-all text-center font-black uppercase tracking-wider"
+                  className="btn btn-line w-full"
                 >
                   @quartiergeneralbarbershop
                 </a>
@@ -377,7 +384,7 @@ export function Formations() {
             transition={{ duration: 0.8 }}
             className="text-center space-y-8"
           >
-            <h2 className="text-5xl lg:text-8xl font-black tracking-tighter uppercase text-white leading-tight">
+            <h2 className="section-title">
               Prêt à
               <br />
               apprendre?
@@ -392,13 +399,13 @@ export function Formations() {
                 href={shopInstagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-10 lg:px-12 py-5 lg:py-6 bg-white text-black hover:bg-white/90 transition-all font-black uppercase tracking-wider"
+                className="btn btn-solid btn-on-dark"
               >
                 Écrire sur Instagram
               </a>
               <a
                 href={`mailto:${shopEmail}`}
-                className="px-10 lg:px-12 py-5 lg:py-6 border-4 border-white text-white hover:bg-white hover:text-black transition-all font-black uppercase tracking-wider text-center"
+                className="btn btn-line btn-on-dark"
               >
                 Envoyer un courriel
               </a>

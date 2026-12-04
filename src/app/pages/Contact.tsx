@@ -1,4 +1,5 @@
-import { motion } from "motion/react";
+import { motion } from "../lib/motionLite";
+import { usePageSeo } from "../hooks/usePageSeo";
 import { MapPin, Phone, Clock, Instagram, Zap, ExternalLink } from "lucide-react";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { SectionTopDiagonal } from "../components/SectionTopDiagonal";
@@ -15,6 +16,12 @@ import { shopInstagramUrl, shopPhotos } from "../config/shopPhotos";
 const metroIconSrc = "/assets/metro-12.svg";
 
 export function Contact() {
+  usePageSeo({
+    title: "Contact | Quartier Général Barbershop Montréal",
+    description:
+      "Adresse, horaire et téléphone du Quartier Général Barbershop, Sherbrooke Est, à côté du métro Radisson.",
+  });
+
   return (
     <div className="overflow-x-hidden">
       <section className="page-hero-section relative">
@@ -23,6 +30,10 @@ export function Contact() {
             <ImageWithFallback
               src={shopPhotos.contactHero}
               alt="Ambiance du salon QG"
+              width={576}
+              height={1024}
+              loading="eager"
+              decoding="async"
               className="h-full min-h-full w-full object-cover opacity-20"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-black via-black/90 to-black/70" />
@@ -37,17 +48,17 @@ export function Contact() {
             transition={{ duration: 0.8 }}
             className="max-w-3xl"
           >
-            <div className="inline-flex items-center gap-3 px-6 py-3 bg-white/10 text-white mb-8">
-              <Zap size={20} className="text-yellow-400" />
-              <span className="uppercase tracking-widest font-bold text-sm">Sans rendez-vous possible</span>
+            <div className="chip">
+              <Zap size={16} aria-hidden />
+              Sans rendez-vous possible
             </div>
 
-            <h1 className="text-7xl lg:text-9xl font-black tracking-tighter leading-none mb-8 text-white uppercase">
+            <h1 className="hero-title">
               Passe
               <br />
-              <span className="text-white/30">au QG</span>
+              <span className="title-dim">au QG</span>
             </h1>
-            <p className="text-xl text-white/80 leading-relaxed max-w-2xl">
+            <p className="hero-lead">
               Réservation sur la page d&apos;accueil du site ou message au barbier de ton choix sur Instagram. Sans
               rendez-vous selon les places disponibles.
             </p>
@@ -67,7 +78,7 @@ export function Contact() {
               className="min-w-0 space-y-12"
             >
               <div>
-                <h2 className="text-5xl font-black tracking-tighter mb-8 uppercase">Trouve-nous</h2>
+                <h2 className="section-title mb-8">Trouve-nous</h2>
 
                 <div
                   className="mb-10 flex flex-col gap-4 border-4 border-black bg-black p-6 text-white sm:flex-row sm:items-center"
@@ -190,14 +201,14 @@ export function Contact() {
                   href={shopInstagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-3 border-4 border-black py-5 font-black uppercase tracking-wider text-black transition-all hover:bg-black hover:text-white"
+                  className="btn btn-line w-full"
                 >
                   <Instagram size={20} />
                   <span>Écrire sur Instagram (barbier au choix)</span>
                 </a>
                 <a
                   href={`tel:${shopPhoneTel}`}
-                  className="flex w-full items-center justify-center gap-3 border-4 border-black py-5 font-black uppercase tracking-wider text-black transition-all hover:bg-black hover:text-white"
+                  className="btn btn-line w-full"
                 >
                   <Phone size={20} />
                   <span>Appeler le salon</span>
@@ -214,7 +225,7 @@ export function Contact() {
             >
               <div className="min-w-0 max-w-full">
                 <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-black/50">Carte</h3>
-                <div className="max-w-full overflow-hidden border-4 border-black bg-black/5 shadow-[8px_8px_0_0_rgba(0,0,0,1)]">
+                <div className="poster-frame max-w-full overflow-hidden bg-black/5">
                   <div className="aspect-[4/3] w-full max-w-full sm:aspect-video">
                     <iframe
                       title="Quartier Général Barbershop sur la carte"
@@ -246,7 +257,7 @@ export function Contact() {
             transition={{ duration: 0.6 }}
             className="mx-auto mt-24 max-w-4xl border-t-4 border-black pt-16 text-center"
           >
-            <h3 className="text-4xl font-black uppercase tracking-tight lg:text-5xl">On se voit bientôt? 👊</h3>
+            <h3 className="section-title">On se voit bientôt ?</h3>
             <p className="mt-6 text-xl text-black/60">
               Passe au QG et découvre pourquoi on est une référence à Montréal.
             </p>

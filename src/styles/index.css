@@ -112,6 +112,149 @@ body {
   }
 }
 
+/* Typo et boutons partagés : même échelle, mêmes angles, mêmes bordures. */
+.eyebrow {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.eyebrow-dark {
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1.25rem;
+  background: #fff;
+  color: #000;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.hero-title,
+.section-title {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  text-wrap: balance;
+}
+
+.hero-title {
+  margin-bottom: 1.25rem;
+  color: #fff;
+  font-size: clamp(2.45rem, 9.2vw, 5.5rem);
+}
+
+.hero-title-dark {
+  color: #000;
+}
+
+.section-title {
+  color: #000;
+  font-size: clamp(2.35rem, 5.4vw, 4.25rem);
+}
+
+.bg-black .section-title {
+  color: #fff;
+}
+
+.title-dim {
+  color: rgba(255, 255, 255, 0.34);
+}
+
+.hero-title-dark .title-dim,
+.title-dim-dark {
+  color: rgba(0, 0, 0, 0.22);
+}
+
+.hero-lead {
+  max-width: 38rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+@media (min-width: 1024px) {
+  .hero-lead {
+    font-size: 1.25rem;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 3.25rem;
+  padding: 0.85rem 1.5rem;
+  border: 2px solid transparent;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-solid {
+  background: #000;
+  color: #fff;
+}
+
+.btn-solid:hover {
+  background: #1a1a1a;
+}
+
+.btn-line {
+  border-color: currentColor;
+  background: transparent;
+  color: #000;
+}
+
+.btn-line:hover {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+
+.btn-on-dark.btn-solid {
+  background: #fff;
+  color: #000;
+}
+
+.btn-on-dark.btn-solid:hover {
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.btn-on-dark.btn-line {
+  border-color: #fff;
+  color: #fff;
+}
+
+.btn-on-dark.btn-line:hover {
+  background: #fff;
+  color: #000;
+}
+
+.poster-frame {
+  border: 3px solid #000;
+  box-shadow: 8px 8px 0 #000;
+}
+
 /* Hero : carrousel plein cadre (sans Slick), cover + recadrage stable au resize */
 .hero-bg-carousel {
   height: 100%;
@@ -157,10 +300,28 @@ body {
   top: calc(-1 * env(safe-area-inset-top, 0px));
   width: 100%;
   box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: none;
   background-color: #000;
   min-height: calc(100vh + env(safe-area-inset-top, 0px));
   min-height: calc(100dvh + env(safe-area-inset-top, 0px));
   min-height: calc(max(100dvh, 100lvh) + env(safe-area-inset-top, 0px));
+  animation: menu-fade 140ms ease-out;
+}
+
+@keyframes menu-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu-overlay {
+    animation: none;
+  }
 }
 
 .page-hero-section {

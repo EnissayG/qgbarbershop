@@ -1,5 +1,6 @@
 import { Link } from "react-router";
-import { motion } from "motion/react";
+import { motion } from "../lib/motionLite";
+import { usePageSeo } from "../hooks/usePageSeo";
 import { ArrowLeft, Home, Scissors } from "lucide-react";
 
 const quickLinks = [
@@ -11,6 +12,11 @@ const quickLinks = [
 ] as const;
 
 export function NotFound() {
+  usePageSeo({
+    title: "Page introuvable | Quartier Général Barbershop",
+    description: "Cette page n'existe pas. Retrouve le salon, les services et la réservation du QG.",
+  });
+
   return (
     <div className="min-h-[70vh] bg-white">
       <section className="layout-gutter flex flex-col items-center justify-center py-20 text-center sm:py-28">
@@ -20,13 +26,11 @@ export function NotFound() {
           transition={{ duration: 0.5 }}
           className="max-w-lg"
         >
-          <p className="mb-4 text-xs font-black uppercase tracking-[0.35em] text-black/40">
-            Erreur 404
-          </p>
-          <h1 className="mb-4 text-5xl font-black uppercase leading-none tracking-tighter text-black sm:text-7xl">
+          <p className="eyebrow eyebrow-dark text-center">Erreur 404</p>
+          <h1 className="hero-title hero-title-dark mb-4">
             Page
             <br />
-            <span className="text-black/25">introuvable</span>
+            <span className="title-dim-dark">introuvable</span>
           </h1>
           <p className="mb-10 text-lg leading-relaxed text-black/55">
             Cette URL n&apos;existe pas ou a été déplacée. Retourne au QG ou choisis une section ci-dessous.
@@ -35,14 +39,14 @@ export function NotFound() {
           <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:justify-center sm:gap-4">
             <Link
               to="/"
-              className="inline-flex items-center justify-center gap-2 bg-black px-8 py-4 text-sm font-black uppercase tracking-wider text-white transition-colors hover:bg-black/85"
+              className="btn btn-solid"
             >
               <Home size={18} aria-hidden />
               Accueil
             </Link>
             <Link
               to="/services"
-              className="inline-flex items-center justify-center gap-2 border-2 border-black px-8 py-4 text-sm font-black uppercase tracking-wider text-black transition-colors hover:bg-black hover:text-white"
+              className="btn btn-line"
             >
               <Scissors size={18} aria-hidden />
               Nos prix

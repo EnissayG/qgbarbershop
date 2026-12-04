@@ -1,8 +1,7 @@
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router";
-import { AnimatePresence, motion } from "motion/react";
-import { MAIN_NAV_ITEMS } from "../config/navigation";
-import { shopPhotos } from "../config/shopPhotos";
+import { isMainNavActive, MAIN_NAV_ITEMS } from "../config/navigation";
+import { MOTION_LITE_QUERY } from "../lib/motionLite";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { purgeLegacySquire } from "../lib/purgeLegacySquire";
@@ -11,12 +10,28 @@ import { SeoJsonLd } from "./SeoJsonLd";
 export function Layout() {
   const { pathname, hash } = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [motionEpoch, setMotionEpoch] = useState(0);
 
   useEffect(() => {
     purgeLegacySquire();
-    window.scrollTo(0, 0);
+    if (hash !== "#reserver") window.scrollTo(0, 0);
     setMobileMenuOpen(false);
   }, [pathname, hash]);
+
+  useEffect(() => {
+    const lite = window.matchMedia(MOTION_LITE_QUERY);
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onChange = () => {
+      setMotionEpoch((n) => n + 1);
+      if (desktop.matches) setMobileMenuOpen(false);
+    };
+    lite.addEventListener("change", onChange);
+    desktop.addEventListener("change", onChange);
+    return () => {
+      lite.removeEventListener("change", onChange);
+      desktop.removeEventListener("change", onChange);
+    };
+  }, []);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -40,6 +55,11 @@ export function Layout() {
     body.style.backgroundColor = "#000000";
     if (root) root.style.backgroundColor = "#000000";
 
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+
     return () => {
       html.style.overflow = prev.htmlOverflow;
       body.style.overflow = prev.bodyOverflow;
@@ -47,81 +67,54 @@ export function Layout() {
       html.style.backgroundColor = prev.htmlBg;
       body.style.backgroundColor = prev.bodyBg;
       if (root) root.style.backgroundColor = prev.rootBg;
+      window.removeEventListener("keydown", onKey);
     };
   }, [mobileMenuOpen]);
 
   return (
-    <div className="flex w-full max-w-full flex-col bg-white">
+    <div className="flex w-full max-w-full flex-col bg-white" data-motion-epoch={motionEpoch}>
       <SeoJsonLd />
       <Header mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
 
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            id="mobile-menu"
-            key="mobile-menu"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Menu"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.24 }}
-            className="mobile-menu-overlay flex min-h-0 flex-col items-center justify-center overscroll-none pl-[max(1.5rem,calc(env(safe-area-inset-left,0px)+0.75rem))] pr-[max(1.5rem,calc(env(safe-area-inset-right,0px)+0.75rem))] pb-[max(1.25rem,env(safe-area-inset-bottom,0px))] pt-[max(6.5rem,calc(env(safe-area-inset-top,0px)+4rem))] lg:hidden"
-            onClick={() => setMobileMenuOpen(false)}
+      {mobileMenuOpen && (
+        <div
+          id="mobile-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          className="mobile-menu-overlay flex flex-col overscroll-none pl-[max(1.5rem,calc(env(safe-area-inset-left,0px)+0.75rem))] pr-[max(1.5rem,calc(env(safe-area-inset-right,0px)+0.75rem))] pb-[max(1.25rem,env(safe-area-inset-bottom,0px))] pt-[max(5.5rem,calc(env(safe-area-inset-top,0px)+3.5rem))] lg:hidden"
+          onClick={() => setMobileMenuOpen(false)}
+        >
+          <nav
+            className="my-auto flex w-full max-w-sm flex-col gap-2"
+            onClick={(event) => event.stopPropagation()}
+            aria-label="Navigation mobile"
           >
-            <nav
-              className="flex w-full max-w-sm flex-col gap-1"
-              onClick={(e) => e.stopPropagation()}
-              aria-label="Navigation mobile"
-            >
-              <Link
-                to="/"
-                onClick={() => setMobileMenuOpen(false)}
-                className="mb-6 flex justify-center"
-                aria-label="Accueil Quartier Général"
-              >
-                <img
-                  src={shopPhotos.logo}
-                  alt=""
-                  className="h-16 w-auto drop-shadow-[0_2px_14px_rgba(0,0,0,0.8)]"
-                />
-              </Link>
-              {MAIN_NAV_ITEMS.map((item, i) => (
-                <motion.div
+            {MAIN_NAV_ITEMS.map((item) => {
+              const active = isMainNavActive(item.path, pathname, hash);
+              return (
+                <Link
                   key={item.path}
-                  initial={{ opacity: 0, y: 28 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 16 }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 380,
-                    damping: 32,
-                    delay: 0.06 + i * 0.055,
-                  }}
+                  to={item.path}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`block border px-4 py-3.5 text-center text-lg font-black uppercase tracking-wide transition-colors ${
+                    active
+                      ? "border-white bg-white text-black"
+                      : "border-white/25 bg-transparent text-white hover:border-white hover:bg-white/10"
+                  }`}
                 >
-                  <Link
-                    to={item.path}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`block rounded-2xl border border-white/10 px-6 py-4 text-center text-xl font-black uppercase tracking-wide transition-colors ${
-                      (item.path === "/#reserver"
-                        ? pathname === "/" && hash === "#reserver"
-                        : pathname === item.path)
-                        ? "bg-white/20 text-white"
-                        : "bg-white/10 text-white/90 hover:bg-white/15 hover:text-white"
-                    }`}
-                  >
-                    {item.name}
-                  </Link>
-                </motion.div>
-              ))}
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                  {item.name}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+      )}
 
       <main className="min-w-0 w-full bg-white">
-        <Outlet />
+        <Suspense fallback={<div className="min-h-[50vh] bg-white" aria-hidden />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
     </div>

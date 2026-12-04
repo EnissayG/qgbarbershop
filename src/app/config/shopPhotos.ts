@@ -7,9 +7,9 @@ const b = "/assets/shop";
 export const shopInstagramUrl = "https://www.instagram.com/quartiergeneralbarbershop/";
 
 export const shopPhotos = {
-  logo: `${b}/qg-logo.png`,
+  logo: `${b}/qg-logo.webp`,
   /** Grande image d'accueil (hors carrousel, usage marketing / print) */
-  heroBanner: `${b}/hero-banner.png`,
+  heroBanner: `${b}/hero-banner.webp`,
   /** Carousel accueil, série actuelle du salon */
   carousel: [
     `${b}/carousel-01.png`,
@@ -19,23 +19,23 @@ export const shopPhotos = {
     `${b}/carousel-05.png`,
     `${b}/carousel-06.png`,
   ],
-  homeAbout: `${b}/about-atmosphere.png`,
+  homeAbout: `${b}/about-atmosphere.webp`,
   gallery: [
-    `${b}/gallery-result-01.png`,
-    `${b}/gallery-result-02.png`,
-    `${b}/gallery-result-03.png`,
-    `${b}/gallery-result-04.png`,
+    `${b}/gallery-result-01.webp`,
+    `${b}/gallery-result-02.webp`,
+    `${b}/gallery-result-03.webp`,
+    `${b}/gallery-result-04.webp`,
   ],
-  contactHero: `${b}/shop-floor.png`,
+  contactHero: `${b}/shop-floor.webp`,
   /** Affiche / visuel formation officielle */
-  formationFlyer: `${b}/formation-flyer.png`,
+  formationFlyer: `${b}/formation-flyer.webp`,
   squad: {
-    kg: `${b}/squad-kg.png?v=5`,
-    benz: `${b}/squad-benz.png?v=5`,
-    lennox: `${b}/squad-lennox.png`,
-    hauzoftanz: `${b}/squad-hauzoftanz.png`,
-    shuyacutz: `${b}/squad-shuyacutz.png`,
-    magickevcuts: `${b}/squad-magickevcuts.png`,
-    doncruzcuts: `${b}/squad-doncruzcuts.png`,
+    kg: `${b}/squad-kg.webp`,
+    benz: `${b}/squad-benz.webp`,
+    lennox: `${b}/squad-lennox.webp`,
+    hauzoftanz: `${b}/squad-hauzoftanz.webp`,
+    shuyacutz: `${b}/squad-shuyacutz.webp`,
+    magickevcuts: `${b}/squad-magickevcuts.webp`,
+    doncruzcuts: `${b}/squad-doncruzcuts.webp`,
   },
 } as const;

@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router";
 import { Scissors, Users, GraduationCap, ArrowRight, Instagram } from "lucide-react";
-import { motion } from "motion/react";
+import { motion } from "../lib/motionLite";
 import { useEffect } from "react";
 import { usePageSeo } from "../hooks/usePageSeo";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
@@ -21,8 +21,9 @@ export function Home() {
     if (location.hash !== "#reserver") return;
     const el = document.getElementById("reserver");
     if (!el) return;
+    const lite = window.matchMedia("(max-width: 1023px), (prefers-reduced-motion: reduce)").matches;
     const t = window.setTimeout(() => {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      el.scrollIntoView({ behavior: lite ? "auto" : "smooth", block: "start" });
     }, 80);
     return () => window.clearTimeout(t);
   }, [location.hash, location.pathname]);
@@ -36,6 +37,11 @@ export function Home() {
           <ImageWithFallback
             src={shopPhotos.heroBanner}
             alt=""
+            width={768}
+            height={1024}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className="h-full w-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-black/70" />
@@ -52,46 +58,43 @@ export function Home() {
           >
             {/* Colonne gauche : identité + CTA mobile */}
             <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
-              <motion.img
-                initial={{ opacity: 0, scale: 0.88 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.6, delay: 0.15 }}
+              <img
                 src={shopPhotos.logo}
                 alt="Quartier Général Barbershop"
+                width={384}
+                height={384}
+                decoding="async"
                 className="mb-6 h-20 w-auto sm:h-24 lg:h-28"
               />
 
-              <span className="mb-5 inline-block bg-white px-3 py-1 text-xs font-black uppercase tracking-[0.2em] text-black">
-                Montréal, Sherbrooke Est
-              </span>
+              <span className="chip mb-5">Montréal, Sherbrooke Est</span>
 
-              <h1 className="mb-6 font-black uppercase leading-[0.88] tracking-tight text-white text-[clamp(2.75rem,9vw,5.75rem)]">
+              <h1 className="hero-title">
                 Quartier Général
                 <br />
-                <span className="text-white/40">Barbershop</span>
+                <span className="title-dim">Barbershop</span>
               </h1>
 
-              <p className="mb-8 max-w-md text-base leading-relaxed text-white/75 sm:text-lg">
+              <p className="hero-lead mb-8 max-w-md">
                 Coupes précises, service soigné, ambiance professionnelle. Choisis ton barbier et ton
-                créneau via la réservation en ligne plus bas sur cette page.
+                créneau.
               </p>
 
-              <div className="mt-2 w-full max-w-md space-y-3 lg:mt-2">
-                <a
-                  href={`tel:${shopPhoneTel}`}
-                  className="inline-flex w-full items-center justify-center border-2 border-white/35 px-8 py-4 font-bold uppercase tracking-wider text-white/80 transition-all hover:border-white hover:text-white lg:max-w-sm"
-                >
+              <div className="flex w-full max-w-md flex-col gap-3 sm:flex-row">
+                <a href="#reserver" className="btn btn-solid btn-on-dark sm:flex-1">
+                  Réserver
+                </a>
+                <a href={`tel:${shopPhoneTel}`} className="btn btn-line btn-on-dark sm:flex-1">
                   {shopPhoneDisplay}
                 </a>
               </div>
 
-              {/* Preuve sociale */}
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:mt-0 lg:justify-start">
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
                 <a
                   href={shopGoogleUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-white/20 bg-white/10 px-4 py-2.5 backdrop-blur-sm transition-colors hover:bg-white/20"
+                  className="inline-flex items-center gap-2 border border-white/20 bg-black/50 px-4 py-2.5 transition-colors hover:bg-black/70"
                 >
                   <span className="tracking-wide text-yellow-400">★★★★★</span>
                   <span className="text-sm font-black text-white">470+ avis Google</span>
@@ -112,20 +115,17 @@ export function Home() {
         <SectionTopDiagonal tone="light" variant="slash" />
         <div className="layout-gutter min-w-0">
           <div className="mx-auto max-w-5xl">
-            <p className="mb-3 text-xs font-black uppercase tracking-[0.2em] text-black/45">
-              Réservation en ligne
-            </p>
+            <p className="eyebrow eyebrow-dark">Réservation en ligne</p>
             <h2
               id="home-booking-heading"
-              className="mb-4 text-4xl font-black uppercase leading-tight tracking-tighter text-black sm:text-5xl lg:text-6xl"
+              className="section-title mb-4"
             >
               Réserve ton créneau
             </h2>
             <p className="mb-8 max-w-2xl text-base leading-relaxed text-black/65 sm:text-lg">
-              Réservation en temps réel : choisis ton barbier, ton service et ton horaire. Tu peux aussi ouvrir la page
-              dédiée depuis le menu (Réservation).
+              Réservation en temps réel : choisis ton barbier, ton service et ton horaire.
             </p>
-            <div className="overflow-hidden border-4 border-black shadow-[10px_10px_0_0_rgba(0,0,0,1)]">
+            <div className="poster-frame overflow-hidden">
               <SquireBookingEmbed variant="home" />
             </div>
           </div>
@@ -146,13 +146,11 @@ export function Home() {
               transition={{ duration: 0.8 }}
               className="space-y-7"
             >
-              <span className="text-sm uppercase tracking-widest text-black/40 block font-bold">
-                Qui sommes-nous
-              </span>
-              <h2 className="text-5xl lg:text-7xl font-black tracking-tighter uppercase leading-tight">
+              <span className="eyebrow eyebrow-dark">Qui sommes-nous</span>
+              <h2 className="section-title">
                 Un vrai
                 <br />
-                <span className="text-black/20">barbershop</span>
+                <span className="title-dim-dark">barbershop</span>
               </h2>
               <div className="space-y-5 text-lg leading-relaxed text-black/70 sm:space-y-4">
                 <p>
@@ -196,7 +194,7 @@ export function Home() {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="absolute -bottom-4 -right-2 flex h-28 w-28 items-center justify-center border-4 border-black bg-white sm:-bottom-6 sm:-right-5 sm:h-32 sm:w-32 lg:-bottom-8 lg:-right-8 lg:h-40 lg:w-40">
+              <div className="absolute bottom-4 right-4 flex h-24 w-24 items-center justify-center border-4 border-black bg-white sm:h-28 sm:w-28 lg:h-36 lg:w-36">
                 <div className="text-center">
                   <div className="text-4xl lg:text-5xl font-black tracking-tighter">5+</div>
                   <div className="text-xs uppercase tracking-widest font-bold">Ans</div>
@@ -218,13 +216,11 @@ export function Home() {
             transition={{ duration: 0.6 }}
             className="mb-16"
           >
-            <span className="text-sm uppercase tracking-widest text-white/40 mb-4 block font-bold">
-              Ce qu'on fait
-            </span>
-            <h2 className="text-5xl lg:text-7xl font-black tracking-tighter uppercase">
+            <span className="eyebrow">Ce qu&apos;on fait</span>
+            <h2 className="section-title">
               On est des
               <br />
-              <span className="text-white/20">Artisans</span>
+              <span className="title-dim">Artisans</span>
             </h2>
           </motion.div>
 
@@ -283,7 +279,7 @@ export function Home() {
           >
             <Link
               to="/services"
-              className="inline-flex items-center gap-3 px-10 py-5 bg-white text-black hover:bg-white/90 transition-all font-black uppercase tracking-wider"
+              className="btn btn-solid btn-on-dark"
             >
               <span>Voir tous les services</span>
               <ArrowRight size={20} />
@@ -303,9 +299,7 @@ export function Home() {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <h2 className="text-5xl lg:text-7xl font-black tracking-tighter uppercase mb-6">
-              Le résultat
-            </h2>
+            <h2 className="section-title mb-6">Le résultat</h2>
             <p className="text-xl text-black/60 mb-6">
               Nos dernières coupes et finitions sur Instagram
             </p>
@@ -333,7 +327,7 @@ export function Home() {
                 <ImageWithFallback
                   src={img}
                   alt={`Réalisation QG ${index + 1}`}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  className="h-full w-full object-cover lg:transition-transform lg:duration-500 lg:group-hover:scale-105"
                 />
               </motion.div>
             ))}
@@ -402,21 +396,19 @@ export function Home() {
             transition={{ duration: 0.8 }}
             className="text-center space-y-8"
           >
-            <h2 className="text-5xl lg:text-8xl font-black tracking-tighter uppercase leading-tight text-white">
+            <h2 className="section-title">
               Prêt pour ton
               <br />
               changement de style ?
             </h2>
-            
-            <p className="text-xl lg:text-2xl text-white/60 max-w-2xl mx-auto">
-              Passe au QG pour repartir avec une coupe réussie
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-8">
-              <a
-                href={`tel:${shopPhoneTel}`}
-                className="inline-flex items-center justify-center px-10 lg:px-12 py-5 lg:py-6 border-4 border-white text-white hover:bg-white hover:text-black transition-all font-black uppercase tracking-wider text-base lg:text-lg"
-              >
+
+            <p className="hero-lead mx-auto">Passe au QG pour repartir avec une coupe réussie</p>
+
+            <div className="flex flex-col justify-center gap-3 pt-4 sm:flex-row">
+              <a href="#reserver" className="btn btn-solid btn-on-dark">
+                Réserver
+              </a>
+              <a href={`tel:${shopPhoneTel}`} className="btn btn-line btn-on-dark">
                 {shopPhoneDisplay}
               </a>
             </div>
